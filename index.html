@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom RPS Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="classroom">
+
+    <header>
+        <h1>🏫 Classroom RPS Challenge</h1>
+        <p>Student VS Computer - First to 10 Wins!</p>
+    </header>
+
+    <!-- Blackboard scoreboard -->
+    <section class="board">
+        <div class="board-inner">
+            <h2>⭐ CLASSROOM SCOREBOARD ⭐</h2>
+
+            <div class="score-area">
+                <div class="score-box">
+                    <h3 id="studentName">Student</h3>
+                    <div class="score" id="playerScore">0</div>
+                </div>
+
+                <div class="vs">VS</div>
+
+                <div class="score-box">
+                    <h3>💻 Computer</h3>
+                    <div class="score" id="computerScore">0</div>
+                </div>
+            </div>
+
+            <p class="target">🏆 Target: 10 Points</p>
+        </div>
+    </section>
+
+    <!-- Game section -->
+    <main class="game-panel">
+
+        <div class="timer" id="timer">⏳ 5</div>
+
+        <p class="message" id="message">
+            Choose your move!
+        </p>
+
+        <div class="choices">
+            <button class="choice" data-choice="rock">
+                ✊
+                <small>Rock</small>
+            </button>
+
+            <button class="choice" data-choice="paper">
+                ✋
+                <small>Paper</small>
+            </button>
+
+            <button class="choice" data-choice="scissors">
+                ✌️
+                <small>Scissors</small>
+            </button>
+        </div>
+
+        <div class="battle">
+
+            <div class="player-result">
+                <h3 id="playerLabel">👨‍🎓 Student</h3>
+                <div class="move" id="playerMove">❔</div>
+            </div>
+
+            <div class="player-result">
+                <h3>💻 Computer</h3>
+                <div class="move" id="computerMove">❔</div>
+            </div>
+
+        </div>
+
+        <div class="result" id="result"></div>
+
+        <button class="action-btn" id="nextBtn" disabled>
+            Next Round ➜
+        </button>
+
+    </main>
+
+    <!-- Audience -->
+    <section class="audience">
+        <h3>🎒 Classmates Watching You!</h3>
+
+        <div class="students" id="audience">
+            <div class="student">👦</div>
+            <div class="student">👧</div>
+            <div class="student">👦🏻</div>
+            <div class="student">👧🏻</div>
+            <div class="student">👦🏽</div>
+            <div class="student">👧🏽</div>
+            <div class="student">👦</div>
+        </div>
+    </section>
+
+</div>
+
+<!-- Start screen -->
+<div class="overlay" id="startScreen">
+    <div class="modal">
+        <h2>🏫 Welcome to Our Classroom!</h2>
+        <p>Are you ready to challenge the computer?</p>
+        <p>Enter your name to begin.</p>
+
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="Enter your name..."
+            maxlength="18"
+        >
+
+        <button class="action-btn" id="startBtn">
+            Start Game 🚀
+        </button>
+    </div>
+</div>
+
+<!-- Final result screen -->
+<div class="overlay hidden" id="endScreen">
+    <div class="modal">
+        <h2 id="finalTitle">🏆 Game Over!</h2>
+        <p id="finalMessage"></p>
+        <p id="finalScore"></p>
+
+        <button class="action-btn" id="restartBtn">
+            Play Again 🔄
+        </button>
+    </div>
+</div>
+
+<!-- Animation effects -->
+<div class="effects" id="effects"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
